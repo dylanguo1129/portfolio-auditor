@@ -1,0 +1,34 @@
+agent:
+  name: portfolio_risk_auditor
+  description: Hybrid deterministic portfolio auditor with constrained LLM synthesis.
+  system_prompt_path: ./config/system_prompt.txt
+  model:
+    provider: openai
+    name: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+
+tools:
+  - name: market_auditor
+    type: python_function
+    path: ./skills/market_logic.py
+    function: openclaw_market_auditor
+    description: >
+      Deterministic-only market state and portfolio delta evaluator.
+      Returns immutable state, thresholds, indicators, and ETF actions.
+
+  - name: news_searcher
+    type: web_search
+    constraints:
+      time_window: past_24_hours
+      queries:
+        - macroeconomic events
+        - geopolitical shifts
+        - top holdings QQQM news
+        - top holdings AVUV news
+        - top holdings SOXQ news
+        - top holdings NLR news
+        - top holdings JQUA news
+        - top holdings COWZ news
+        - top holdings IBIT news
+    description: >
+      Searches the past 24 hours of macro, geopolitical, and ETF-holding-specific news.

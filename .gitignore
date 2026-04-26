@@ -1,0 +1,39 @@
+# Secrets and personal config
+.env
+.env.local
+.env.*.local
+
+# Runtime cache and reports (contain personal portfolio + holdings)
+.cache/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Build artifacts
+build/
+dist/
+*.spec
+
+# Windows scheduled-task XML (contains username + absolute paths)
+task_*.xml

@@ -1,0 +1,6 @@
+openclaw
+yfinance
+beautifulsoup4
+requests
+pandas
+python-dotenv
